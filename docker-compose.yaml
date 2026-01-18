@@ -1,0 +1,27 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: mestre_fila
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: industria40
+    networks:
+      - rede_onda
+
+  chromadb: # <--- Agora alinhado corretamente com o rabbitmq
+    image: chromadb/chroma
+    container_name: memoria_vetorial
+    volumes:
+      - ./data/chromadb:/chromadb
+    ports:
+      - "8000:8000"
+    networks:
+      - rede_onda
+
+networks: # <--- Agora no nível raiz do arquivo
+  rede_onda:
+    driver: bridge
+

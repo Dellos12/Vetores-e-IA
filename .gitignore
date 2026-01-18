@@ -1,0 +1,20 @@
+# Ambientes Virtuais (Onde moram os 70GB de dependências)
+.venv/
+azure_env/
+venv/
+ENV/
+
+# Banco de Dados Vetorial (A memória física do Chroma)
+data/chromadb/
+
+# Caches de Python (Lixo de compilação)
+**/__pycache__/
+*.py[cod]
+*.class
+
+# Configurações de Ambiente (Segurança)
+.env
+
+# Arquivos de log e sistema
+*.log
+.DS_Store
